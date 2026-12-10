@@ -44,6 +44,11 @@
       "https://x.com/ProfPankajJain",
       "https://www.goodreads.com/author/show/74720347.Pankaj_Jain",
       "https://www.youtube.com/@ProfPankajJain",
+      "https://www.instagram.com/profpankajjain",
+      "https://www.facebook.com/ProfPankajJain",
+      "https://bsky.app/profile/profpankajjain.bsky.social",
+      "https://profpankajjain.substack.com",
+      "https://medium.com/@ProfPankajJain",
       "https://orcid.org/0000-0003-3906-0855"
     ]
   }
@@ -153,6 +158,43 @@
 </section>
 
 <!-- ===== ABOUT ===== -->
+<!-- ===== LATEST (auto-filled from feed.xml) ===== -->
+<section class="section section--alt" id="latest" hidden>
+  <div class="container">
+    <div class="section__header reveal">
+      <div class="section__label">Latest</div>
+      <h2 class="section__title">New Posts &amp; Updates</h2>
+      <p class="section__subtitle">Updated automatically from Instagram, the blog, and new writing.</p>
+    </div>
+    <div class="books__grid" id="latest-list"></div>
+    <p style="margin-top:var(--space-6);font-size:var(--text-sm);"><a href="feed.xml" style="color:var(--color-primary);font-weight:600;text-decoration:none;">Subscribe via RSS →</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  fetch('feed.xml',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+    if(!t) return;
+    var x=new DOMParser().parseFromString(t,'application/xml');
+    var items=[].slice.call(x.querySelectorAll('item'),0,6);
+    if(!items.length) return;
+    var list=document.getElementById('latest-list');
+    items.forEach(function(it){
+      var g=function(n){var e=it.querySelector(n);return e?e.textContent.trim():'';};
+      var link=g('link'), d=new Date(g('pubDate'));
+      var src=/instagram\.com/.test(link)?'Instagram':/goodreads\.com/.test(link)?'Goodreads':/substack\.com/.test(link)?'Substack':/medium\.com/.test(link)?'Medium':'Post';
+      var a=document.createElement('a');
+      a.className='book-card'; a.href=link; a.target='_blank'; a.rel='noopener noreferrer';
+      a.style.textDecoration='none'; a.style.color='inherit'; a.style.display='block';
+      var p=document.createElement('div'); p.className='book-card__publisher';
+      p.textContent=src+(isNaN(d)?'':' · '+d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));
+      var h=document.createElement('div'); h.className='book-card__title'; h.textContent=g('title');
+      a.appendChild(p); a.appendChild(h); list.appendChild(a);
+    });
+    document.getElementById('latest').hidden=false;
+  }).catch(function(){});
+})();
+</script>
+
 <section class="section" id="about">
   <div class="container">
     <div class="section__header reveal">
@@ -244,51 +286,59 @@
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Manohar / IIAS · 2025</div>
-        <div class="book-card__title">Jainism: From Bhagwan Mahavira to Mahatma Gandhi</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/250209824" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Jainism: From Bhagwan Mahavira to Mahatma Gandhi</a>
+        <a href="https://www.goodreads.com/book/show/250209824" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Routledge · 2024</div>
-        <div class="book-card__title">Visual Anthropology of Indian Films</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/212410939" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Visual Anthropology of Indian Films</a>
+        <a href="https://www.goodreads.com/book/show/212410939" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
         <div class="book-card__award">★ Featured on New Books Network</div>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Springer · 2023</div>
-        <div class="book-card__title">Modern Jainism: A Historical Approach</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/125436426" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Modern Jainism: A Historical Approach</a>
+        <a href="https://www.goodreads.com/book/show/125436426" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
         <div class="book-card__award">★ Featured on New Books Network</div>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Bloomsbury · 2023</div>
-        <div class="book-card__title">Indian and Western Philosophical Concepts in Religion</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/75285111" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Indian and Western Philosophical Concepts in Religion</a>
+        <a href="https://www.goodreads.com/book/show/75285111" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Springer · 2022</div>
-        <div class="book-card__title">Encyclopedia of Indian Religions</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/62986127" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Encyclopedia of Indian Religions</a>
+        <a href="https://www.goodreads.com/book/show/62986127" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Routledge · 2020</div>
-        <div class="book-card__title">Dharma in America: A Short History of Hindu-Jain Diaspora</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/52674649" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Dharma in America: A Short History of Hindu-Jain Diaspora</a>
+        <a href="https://www.goodreads.com/book/show/52674649" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Routledge · 2018</div>
-        <div class="book-card__title">Science and Socio-Religious Revolution in India</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/33602697" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Science and Socio-Religious Revolution in India</a>
+        <a href="https://www.goodreads.com/book/show/33602697" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
       </div>
 
       <div class="book-card reveal">
         <div class="book-card__publisher">Routledge · 2011 / 2016</div>
-        <div class="book-card__title">Dharma and Ecology of Hindu Communities</div>
+        <a class="book-card__title" href="https://www.goodreads.com/book/show/12271195" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;">Dharma and Ecology of Hindu Communities</a>
+        <a href="https://www.goodreads.com/book/show/12271195" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-primary);text-decoration:none;font-weight:600;">Want to Read on Goodreads →</a>
         <div class="book-card__award">★ DANAM Award & Uberoi Foundation Award</div>
       </div>
 
     </div>
 
     <p style="margin-top:var(--space-8);font-size:var(--text-sm);color:var(--color-text-muted);" class="reveal">
-      <strong>Forthcoming:</strong> <em>New Directions in Indic Studies: Beyond Imperialism of Categories</em> (Manohar, 2027)
+      <strong>Forthcoming:</strong> <em>New Directions in Indic Studies: Beyond Imperialism of Categories</em> (Manohar, 2027)<br><a href="https://www.goodreads.com/author/show/74720347.Pankaj_Jain" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);font-weight:600;text-decoration:none;">Follow on Goodreads for new books, ratings, and Ask the Author →</a>
     </p>
   </div>
 </section>
@@ -730,6 +780,26 @@
           <div class="contact-link__value">0000-0003-3906-0855</div>
         </div>
       </a>
+    </div>
+    <div class="reveal" style="margin-top:var(--space-8);text-align:center;">
+      <div class="section__label" style="margin-bottom:var(--space-4);">Follow</div>
+      <div class="podcast__platforms" style="justify-content:center;">
+        <a href="https://www.instagram.com/profpankajjain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Instagram</a>
+        <a href="https://www.facebook.com/ProfPankajJain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Facebook</a>
+        <a href="https://www.threads.net/@profpankajjain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Threads</a>
+        <a href="https://bsky.app/profile/profpankajjain.bsky.social" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Bluesky</a>
+        <a href="https://x.com/ProfPankajJain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">X</a>
+        <a href="https://www.linkedin.com/in/profpankajjain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">LinkedIn</a>
+        <a href="https://www.youtube.com/@ProfPankajJain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">YouTube</a>
+        <a href="https://creators.spotify.com/pod/profile/profpankajjain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Spotify</a>
+        <a href="https://profpankajjain.substack.com" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Substack</a>
+        <a href="https://medium.com/@ProfPankajJain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Medium</a>
+        <a href="https://www.patreon.com/cw/ProfPankajJain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Patreon</a>
+        <a href="https://pankajaindia.blogspot.com" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Blogger</a>
+        <a href="https://www.goodreads.com/author/show/74720347.Pankaj_Jain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Goodreads</a>
+        <a href="https://flame.academia.edu/ProfessorPankajJainPhD" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Academia.edu</a>
+        <a href="https://muckrack.com/profpankajjain" target="_blank" rel="noopener noreferrer" class="podcast__platform-link">Muck Rack</a>
+      </div>
     </div>
   </div>
 </section>
