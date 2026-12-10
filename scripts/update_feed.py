@@ -90,14 +90,14 @@ def from_feed(url):
         out.append({"date": parse_date(it.findtext("pubDate")),
                     "title": clean(it.findtext("title"), 120),
                     "desc": clean(it.findtext("description"), 600),
-                    "url": (it.findtext("link") or "").strip()})
+                    "url": (it.findtext("link") or "").strip().split("?")[0]})
     ns = "{http://www.w3.org/2005/Atom}"
     for en in root.iter(ns + "entry"):  # Atom
         link = en.find(ns + "link")
         out.append({"date": parse_date(en.findtext(ns + "published") or en.findtext(ns + "updated")),
                     "title": clean(en.findtext(ns + "title"), 120),
                     "desc": clean(en.findtext(ns + "summary") or en.findtext(ns + "content"), 600),
-                    "url": link.get("href", "") if link is not None else ""})
+                    "url": (link.get("href", "") if link is not None else "").split("?")[0]})
     return out
 
 
@@ -118,11 +118,28 @@ def main():
     ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
     tree = ET.parse(FEED)
     channel = tree.getroot().find("channel")
+    # Tidy existing items: drop tracking query strings, and keep one item per
+    # title (the same post cross-published on Substack and Medium).
+    seen_titles = set()
+    changed = False
+    for i in reversed(channel.findall("item")):  # oldest first
+        for tag in ("link", "guid"):
+            el = i.find(tag)
+            if el is not None and el.text and "?" in el.text and "goodreads" not in el.text:
+                el.text = el.text.split("?")[0]
+                changed = True
+        key = (i.findtext("title") or "").strip().lower()
+        if key and key in seen_titles:
+            channel.remove(i)
+            changed = True
+        else:
+            seen_titles.add(key)
     existing = {(i.findtext("link") or "").strip() for i in channel.findall("item")}
 
     added = 0
     for c in sorted(fresh, key=lambda x: x["date"]):
-        if c["url"] in existing:
+        key = (c["title"] or "").strip().lower()
+        if c["url"] in existing or (key and key in seen_titles):
             continue
         item = ET.Element("item")
         ET.SubElement(item, "title").text = c["title"] or "New post"
@@ -133,9 +150,10 @@ def main():
         items = channel.findall("item")
         channel.insert(list(channel).index(items[0]) if items else len(channel), item)
         existing.add(c["url"])
+        seen_titles.add(key)
         added += 1
 
-    if not added:
+    if not added and not changed:
         print("Nothing new.")
         return 0
     for extra in channel.findall("item")[MAX_ITEMS:]:
