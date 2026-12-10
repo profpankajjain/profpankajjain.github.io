@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Prof. Pankaj Jain — Writing &amp; Updates</title>
+    <link>https://profpankajjain.github.io/</link>
+    <atom:link href="https://profpankajjain.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>New essays, columns, books, and blog posts by Prof. Pankaj Jain, FLAME University.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 10 Dec 2026 13:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Why I Wrote a Book on Bhagavan Mahavira</title>
+      <link>https://www.goodreads.com/author_blog_posts/27165112-why-i-wrote-a-book-on-bhagavan-mahavira</link>
+      <guid isPermaLink="true">https://www.goodreads.com/author_blog_posts/27165112-why-i-wrote-a-book-on-bhagavan-mahavira</guid>
+      <pubDate>Thu, 10 Dec 2026 13:08:00 GMT</pubDate>
+      <description>Why I wrote Jainism: From Bhagavan Mahavira to Mahatma Gandhi (Manohar Publishers and IIAS, 2025): Mahavira's life, ahimsa, aparigraha, anekantavada, and their influence on Gandhi.</description>
+    </item>
+  </channel>
+</rss>
