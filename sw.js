@@ -1,4 +1,4 @@
-const CACHE = 'profpankajjain-v7';
+const CACHE = 'profpankajjain-v8';
 const ASSETS = [
   '/',
   '/index.html',

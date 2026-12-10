@@ -1201,3 +1201,6 @@ a.pub-title::after {
 .hidden-content.visible {
   display: block;
 }
+
+.talks-list li { line-height: 1.55; }
+.talks-list a { font-weight: 600; }
