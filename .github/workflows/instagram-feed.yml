@@ -22,7 +22,7 @@ jobs:
       - name: Update feed.xml
         env:
           SHEET_CSV_URL: https://docs.google.com/spreadsheets/d/1n2ucXyXuiZkUXXUwroXfU9iOEb2jZZpId5H2ihHG-LM/export?format=csv
-          SOURCE_FEEDS: ""
+          SOURCE_FEEDS: "https://profpankajjain.substack.com/feed https://medium.com/feed/@ProfPankajJain"
           SINCE: "2026-12-10T00:00:00+00:00"
         run: python scripts/update_feed.py
       - name: Commit if changed
