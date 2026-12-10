@@ -1,4 +1,4 @@
-const CACHE = 'profpankajjain-v4';
+const CACHE = 'profpankajjain-v5';
 const ASSETS = [
   '/',
   '/index.html',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
       fetch(e.request)
         .then(res => {
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
+          if (res.ok) caches.open(CACHE).then(c => c.put(e.request, copy));
           return res;
         })
         .catch(() => caches.match(e.request).then(r => r || caches.match('/index.html')))
@@ -39,6 +39,6 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
+    caches.match(e.request).then(r => (r && r.ok) ? r : fetch(e.request))
   );
 });

@@ -172,7 +172,7 @@
 </section>
 <script>
 (function(){
-  fetch('feed.xml',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+  fetch('feed.xml?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
     if(!t) return;
     var x=new DOMParser().parseFromString(t,'application/xml');
     var items=[].slice.call(x.querySelectorAll('item'),0,6);
