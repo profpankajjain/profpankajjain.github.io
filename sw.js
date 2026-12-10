@@ -1,9 +1,10 @@
-const CACHE = 'profpankajjain-v10';
+const CACHE = 'profpankajjain-v11';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/assets/profile.jpg'
+  '/assets/profile.jpg',
+  '/assets/favicon-32.png'
 ];
 
 self.addEventListener('install', e => {
