@@ -389,26 +389,32 @@
 /* Hero photo */
 .hero__photo-wrapper {
   position: relative;
+  width: 300px;
+  justify-self: end;
+  isolation: isolate;
 }
 
 .hero__photo {
-  width: 300px;
-  height: 380px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 15 / 16;
   object-fit: cover;
   object-position: center top;
   border-radius: var(--radius-lg);
   filter: grayscale(15%) contrast(1.05);
 }
 
+/* Offset outline that sits behind the photo, peeking out top-right */
 .hero__photo-frame {
   position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 300px;
-  height: 380px;
+  inset: 0;
+  z-index: 0;
+  transform: translate(14px, -14px);
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-lg);
-  opacity: 0.3;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -419,8 +425,8 @@
   }
   .hero__devanagari { justify-content: center; }
   .hero__photo-wrapper { order: -1; justify-self: center; }
-  .hero__photo { width: 220px; height: 280px; }
-  .hero__photo-frame { width: 220px; height: 280px; top: -8px; right: -8px; }
+  .hero__photo-wrapper { width: 220px; }
+  .hero__photo-frame { transform: translate(10px, -10px); }
   .hero__cta-group { justify-content: center; }
   .hero__meta { justify-content: center; }
   .hero__title { margin-inline: auto; }
@@ -678,6 +684,44 @@
 .pub-title {
   font-weight: 600;
 }
+
+a.pub-title {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: oklch(from var(--color-primary) l c h / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a.pub-title:hover,
+a.pub-title:focus-visible {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-primary);
+}
+
+a.pub-title::after {
+  content: "\2197";
+  font-weight: 400;
+  font-size: 0.85em;
+  margin-left: 0.2em;
+  color: var(--color-primary);
+}
+
+.book-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.book-card__link {
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.book-card__link:hover { text-decoration: underline; }
 
 .pub-journal {
   font-style: italic;
