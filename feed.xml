@@ -1,12 +1,40 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Prof. Pankaj Jain — Writing &amp; Updates</title>
     <link>https://profpankajjain.github.io/</link>
-    <atom:link href="https://profpankajjain.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://profpankajjain.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>New essays, columns, books, and blog posts by Prof. Pankaj Jain, FLAME University.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 13:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:39:08 +0000</lastBuildDate>
+    <item>
+      <title>Festivals, Jain Dharma and New Work: Notes from the Season</title>
+      <link>https://profpankajjain.medium.com/festivals-jain-dharma-and-new-work-notes-from-the-season-63a7bdeaf0a8?source=rss-e211a01e3bfb------2</link>
+      <guid isPermaLink="true">https://profpankajjain.medium.com/festivals-jain-dharma-and-new-work-notes-from-the-season-63a7bdeaf0a8?source=rss-e211a01e3bfb------2</guid>
+      <pubDate>Thu, 10 Dec 2026 15:30:09 +0000</pubDate>
+      <description />
+    </item>
+    <item>
+      <title>Sanskrit at the Movies: What Hollywood Borrowed from India</title>
+      <link>https://profpankajjain.medium.com/sanskrit-at-the-movies-what-hollywood-borrowed-from-india-cb9a7cc5cb96?source=rss-e211a01e3bfb------2</link>
+      <guid isPermaLink="true">https://profpankajjain.medium.com/sanskrit-at-the-movies-what-hollywood-borrowed-from-india-cb9a7cc5cb96?source=rss-e211a01e3bfb------2</guid>
+      <pubDate>Thu, 10 Dec 2026 15:29:17 +0000</pubDate>
+      <description />
+    </item>
+    <item>
+      <title>Festivals, Jain Dharma and New Work: Notes from the Season</title>
+      <link>https://profpankajjain.substack.com/p/festivals-jain-dharma-and-new-work</link>
+      <guid isPermaLink="true">https://profpankajjain.substack.com/p/festivals-jain-dharma-and-new-work</guid>
+      <pubDate>Thu, 10 Dec 2026 15:28:08 +0000</pubDate>
+      <description>A roundup of my recent posts on X, from Onam to Bodhi Day</description>
+    </item>
+    <item>
+      <title>Sanskrit at the Movies: What Hollywood Borrowed from India</title>
+      <link>https://profpankajjain.substack.com/p/sanskrit-at-the-movies-what-hollywood</link>
+      <guid isPermaLink="true">https://profpankajjain.substack.com/p/sanskrit-at-the-movies-what-hollywood</guid>
+      <pubDate>Thu, 10 Dec 2026 15:27:17 +0000</pubDate>
+      <description>A roundup of my recent posts on X, decoding the Sanskrit inside films you already love</description>
+    </item>
     <item>
       <title>Why I Wrote a Book on Bhagavan Mahavira</title>
       <link>https://www.goodreads.com/author_blog_posts/27165112-why-i-wrote-a-book-on-bhagavan-mahavira</link>
