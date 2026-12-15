@@ -1178,3 +1178,36 @@ a.pub-title:focus-visible {
 
 .talks-list li { line-height: 1.55; }
 .talks-list a { font-weight: 600; }
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-6);
+}
+.gallery__item { margin: 0; }
+.gallery__item a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  background: var(--color-surface-2);
+}
+.gallery__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery__item a:hover img,
+.gallery__item a:focus-visible img { transform: scale(1.04); }
+.gallery__item figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item img { transition: none; }
+}
