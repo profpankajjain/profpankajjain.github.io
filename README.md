@@ -1,6 +1,6 @@
 # Prof. Pankaj Jain, PhD — Academic Portfolio
 
-Personal academic website for **Prof. Pankaj Jain, PhD** — Professor & Head, Humanities & Languages, and Director of The India Centre at FLAME University, Pune.
+Personal academic website for **Prof. Pankaj Jain, PhD** — Professor & Chair of Philosophy and Director of The India Centre at FLAME University, Pune.
 
 🌐 **Live at:** [https://profpankajjain.github.io](https://profpankajjain.github.io)
 
